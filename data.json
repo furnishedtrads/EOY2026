@@ -1,0 +1,237 @@
+{
+  "updated": "Dec 5",
+  "kids": [
+    {
+      "id": "k5",
+      "name": "5 year old",
+      "sections": [
+        {
+          "title": "Slime kit",
+          "items": [
+            {
+              "id": "k5-slime-kit",
+              "text": "Elmer's Color Wheel Slime Kit (24 piece)",
+              "note": "Vinted, new in box. 3 clear and 3 opaque premade slimes with colors, scents and mix-ins. Free shipping.",
+              "who": "Mom",
+              "tag": "Pending"
+            },
+            {
+              "id": "k5-slime-addins",
+              "text": "Extra slime add-ins (small pack)",
+              "note": "Optional. Mix-ins tend to fall out of the slime, so a few extras help.",
+              "who": "Mom"
+            }
+          ]
+        },
+        {
+          "title": "Drawing & painting kit (made from the house)",
+          "intro": "Shop the house first. Buy only what is missing.",
+          "items": [
+            {
+              "id": "k5-draw-gather",
+              "text": "Gather every pen, pencil, colored pencil, marker and drawing pad in one spot",
+              "who": "Mom"
+            },
+            {
+              "id": "k5-draw-test",
+              "text": "Test everything and toss what is dried out, broken or dull",
+              "note": "Scribble test on scrap paper. Check marker caps and pencil tips.",
+              "who": "Mom"
+            },
+            {
+              "id": "k5-draw-keepers",
+              "text": "Pick the keepers and sort by type",
+              "note": "Aim for a kid-sized set he can carry. Washable markers first.",
+              "who": "Mom"
+            },
+            {
+              "id": "k5-draw-gaps",
+              "text": "Write down what is missing after sorting",
+              "note": "The list below is a starting point for gaps, not a shopping order.",
+              "who": "Mom"
+            },
+            {
+              "id": "k5-draw-paint",
+              "text": "Painting supplies: washable watercolors or kid paint",
+              "note": "Only if nothing usable in the house.",
+              "who": "Mom"
+            },
+            {
+              "id": "k5-draw-brushes",
+              "text": "A few kid-size brushes",
+              "who": "Mom"
+            },
+            {
+              "id": "k5-draw-paper",
+              "text": "Heavier paper or a pad that can handle paint",
+              "note": "Regular drawing pads can buckle with watery paint.",
+              "who": "Mom"
+            },
+            {
+              "id": "k5-draw-smock",
+              "text": "Smock or an old shirt",
+              "who": "Mom"
+            },
+            {
+              "id": "k5-draw-case",
+              "text": "Case or bin to hold the finished kit",
+              "note": "Pencil box, tote or lidded bin from around the house.",
+              "who": "Mom"
+            },
+            {
+              "id": "k5-draw-wrap",
+              "text": "Kit assembled and wrapped",
+              "who": "Mom"
+            }
+          ]
+        },
+        {
+          "title": "Winter waterproof gloves",
+          "items": [
+            {
+              "id": "k5-gloves",
+              "text": "Winter waterproof gloves",
+              "note": "Mother-in-law may be getting these. Check with her so there is no double buy.",
+              "who": "Mother-in-law (maybe)",
+              "tag": "Confirm"
+            }
+          ]
+        },
+        {
+          "title": "National Geographic Marble Set add-ons",
+          "items": [
+            {
+              "id": "k5-marble",
+              "text": "Add-ons for his current National Geographic Marble Set",
+              "note": "Mother-in-law is getting these.",
+              "who": "Mother-in-law"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k9",
+      "name": "9 year old",
+      "sections": [
+        {
+          "title": "Lego action figures",
+          "items": [
+            {
+              "id": "k9-spiderman",
+              "text": "Lego Spider-Man action figure",
+              "note": "Already bought. Check off once it is wrapped.",
+              "who": "Mom",
+              "tag": "Bought"
+            },
+            {
+              "id": "k9-venom",
+              "text": "Lego Venom action figure",
+              "note": "Offer is in on Vinted at $35.",
+              "who": "Mom",
+              "tag": "Pending"
+            }
+          ]
+        },
+        {
+          "title": "Exercise gear",
+          "items": [
+            {
+              "id": "k9-dumbbells",
+              "text": "Dumbbells",
+              "note": "Weight and type still to pick.",
+              "who": "Mom"
+            },
+            {
+              "id": "k9-pullup",
+              "text": "Pull-up bar",
+              "note": "Pick one that fits where it will be mounted.",
+              "who": "Mom"
+            },
+            {
+              "id": "k9-boxing",
+              "text": "Punching dummy, or a wall-mounted light-up boxing pad he can punch",
+              "note": "Leaning toward the interactive light-up pad. Still deciding.",
+              "who": "Mom",
+              "tag": "Deciding"
+            }
+          ]
+        },
+        {
+          "title": "Big ones",
+          "items": [
+            {
+              "id": "k9-3dprinter",
+              "text": "3D printer",
+              "note": "Talking it over with his dad.",
+              "who": "Husband",
+              "tag": "In talks"
+            },
+            {
+              "id": "k9-pet",
+              "text": "A pet",
+              "note": "On his wish list. Just for fun, nothing to wrap.",
+              "who": "Mom",
+              "tag": "Just for fun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k13",
+      "name": "13 year old",
+      "sections": [
+        {
+          "title": "Big gift",
+          "items": [
+            {
+              "id": "k13-console",
+              "text": "Xbox Series X or PS5",
+              "note": "Console still to pick.",
+              "who": "Mom",
+              "tag": "Deciding"
+            }
+          ]
+        },
+        {
+          "title": "Gifts",
+          "items": [
+            {
+              "id": "k13-munyun",
+              "text": "Money",
+              "note": "His word for cash. Decide an amount.",
+              "who": "Mom"
+            },
+            {
+              "id": "k13-mic",
+              "text": "New recording mic",
+              "who": "Mom"
+            },
+            {
+              "id": "k13-nerf",
+              "text": "Nerf gun",
+              "who": "Mom"
+            },
+            {
+              "id": "k13-posters",
+              "text": "NBA posters: Kyrie Irving and Kobe",
+              "who": "Mom"
+            },
+            {
+              "id": "k13-shoes",
+              "text": "New shoes: Crocs",
+              "note": "Confirm size and style.",
+              "who": "Mom"
+            },
+            {
+              "id": "k13-cfa",
+              "text": "Chick-fil-A gift card",
+              "who": "Mom"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14532d">
+<title>Christmas 2026</title>
+<style>
+:root{--green:#14532d;--green2:#1f7a45;--red:#b91c1c;--cream:#fffaf0;--ink:#1f2937;--mute:#6b7280;--line:#e7dfcf;--card:#ffffff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.4}
+header{background:var(--green);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 12px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:20px;letter-spacing:.2px}
+.sub{font-size:12px;opacity:.85;margin-top:2px;display:flex;justify-content:space-between;gap:8px}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fcd34d;width:0;transition:width .25s}
+nav{display:flex;gap:8px;padding:12px 12px 4px;overflow-x:auto}
+nav button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:999px;font-size:15px;font-weight:600}
+nav button.on{background:var(--red);border-color:var(--red);color:#fff}
+nav button small{display:block;font-weight:500;font-size:11px;opacity:.8}
+main{padding:8px 12px 80px;max-width:720px;margin:0 auto}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+section h2{margin:0;padding:12px 14px;font-size:16px;background:#f6f1e4;border-bottom:1px solid var(--line)}
+section .intro{padding:10px 14px 0;color:var(--mute);font-size:13px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:last-child{border-bottom:0}
+.item input{appearance:none;-webkit-appearance:none;flex:0 0 26px;width:26px;height:26px;border:2px solid var(--green2);border-radius:8px;margin:1px 0 0;background:#fff;position:relative}
+.item input:checked{background:var(--green2)}
+.item input:checked::after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.item .t{font-size:16px;font-weight:600}
+.item .n{font-size:13px;color:var(--mute);margin-top:3px}
+.item.done .t{text-decoration:line-through;color:var(--mute)}
+.chips{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3730a3}
+.chip.pend{background:#fef3c7;color:#92400e}
+.chip.mil{background:#fce7f3;color:#9d174d}
+.chip.mom{background:#dcfce7;color:#166534}
+.empty{padding:22px 16px;text-align:center;color:var(--mute)}
+#sync{font-size:11px}
+#gate{position:fixed;inset:0;background:var(--green);display:flex;align-items:center;justify-content:center;padding:24px;z-index:20}
+#gate #gform{background:#fff;border-radius:18px;padding:26px 22px;width:100%;max-width:340px;text-align:center}
+#gate h1{margin:0 0 6px;font-size:22px;color:var(--green)}
+#gate p{margin:0 0 16px;color:var(--mute);font-size:14px}
+#gate input{width:100%;padding:14px;font-size:18px;border:2px solid var(--line);border-radius:12px;text-align:center}
+#gate button{margin-top:12px;width:100%;padding:14px;font-size:17px;font-weight:700;border:0;border-radius:12px;background:var(--red);color:#fff}
+#gerr{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="gate" hidden>
+  <div id="gform">
+    <h1>Christmas 2026</h1>
+    <p>Enter the word to open.</p>
+    <input id="gword" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Word">
+    <button type="button" id="gbtn">Open</button>
+    <div id="gerr"></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1>Christmas 2026</h1>
+    <div class="sub"><span id="count"></span><span id="sync"></span></div>
+    <div class="bar"><i id="barfill"></i></div>
+  </header>
+  <nav id="tabs"></nav>
+  <main id="view"></main>
+</div>
+
+<script>
+const GATE_HASH='c0dcbf063af60b2e84613079d09be076979a91b8e03a237cc3c67753b7701eba';
+const DB_URL='https://weekly-meals-15fb2-default-rtdb.firebaseio.com';
+const DB_PATH='xmas-e6c00f7053';
+const INLINE_DATA={"updated": "Dec 5", "kids": [{"id": "k5", "name": "5 year old", "sections": [{"title": "Slime kit", "items": [{"id": "k5-slime-kit", "text": "Elmer's Color Wheel Slime Kit (24 piece)", "note": "Vinted, new in box. 3 clear and 3 opaque premade slimes with colors, scents and mix-ins. Free shipping.", "who": "Mom", "tag": "Pending"}, {"id": "k5-slime-addins", "text": "Extra slime add-ins (small pack)", "note": "Optional. Mix-ins tend to fall out of the slime, so a few extras help.", "who": "Mom"}]}, {"title": "Drawing & painting kit (made from the house)", "intro": "Shop the house first. Buy only what is missing.", "items": [{"id": "k5-draw-gather", "text": "Gather every pen, pencil, colored pencil, marker and drawing pad in one spot", "who": "Mom"}, {"id": "k5-draw-test", "text": "Test everything and toss what is dried out, broken or dull", "note": "Scribble test on scrap paper. Check marker caps and pencil tips.", "who": "Mom"}, {"id": "k5-draw-keepers", "text": "Pick the keepers and sort by type", "note": "Aim for a kid-sized set he can carry. Washable markers first.", "who": "Mom"}, {"id": "k5-draw-gaps", "text": "Write down what is missing after sorting", "note": "The list below is a starting point for gaps, not a shopping order.", "who": "Mom"}, {"id": "k5-draw-paint", "text": "Painting supplies: washable watercolors or kid paint", "note": "Only if nothing usable in the house.", "who": "Mom"}, {"id": "k5-draw-brushes", "text": "A few kid-size brushes", "who": "Mom"}, {"id": "k5-draw-paper", "text": "Heavier paper or a pad that can handle paint", "note": "Regular drawing pads can buckle with watery paint.", "who": "Mom"}, {"id": "k5-draw-smock", "text": "Smock or an old shirt", "who": "Mom"}, {"id": "k5-draw-case", "text": "Case or bin to hold the finished kit", "note": "Pencil box, tote or lidded bin from around the house.", "who": "Mom"}, {"id": "k5-draw-wrap", "text": "Kit assembled and wrapped", "who": "Mom"}]}, {"title": "Winter waterproof gloves", "items": [{"id": "k5-gloves", "text": "Winter waterproof gloves", "note": "Mother-in-law may be getting these. Check with her so there is no double buy.", "who": "Mother-in-law (maybe)", "tag": "Confirm"}]}, {"title": "National Geographic Marble Set add-ons", "items": [{"id": "k5-marble", "text": "Add-ons for his current National Geographic Marble Set", "note": "Mother-in-law is getting these.", "who": "Mother-in-law"}]}]}, {"id": "k9", "name": "9 year old", "sections": [{"title": "Lego action figures", "items": [{"id": "k9-spiderman", "text": "Lego Spider-Man action figure", "note": "Already bought. Check off once it is wrapped.", "who": "Mom", "tag": "Bought"}, {"id": "k9-venom", "text": "Lego Venom action figure", "note": "Offer is in on Vinted at $35.", "who": "Mom", "tag": "Pending"}]}, {"title": "Exercise gear", "items": [{"id": "k9-dumbbells", "text": "Dumbbells", "note": "Weight and type still to pick.", "who": "Mom"}, {"id": "k9-pullup", "text": "Pull-up bar", "note": "Pick one that fits where it will be mounted.", "who": "Mom"}, {"id": "k9-boxing", "text": "Punching dummy, or a wall-mounted light-up boxing pad he can punch", "note": "Leaning toward the interactive light-up pad. Still deciding.", "who": "Mom", "tag": "Deciding"}]}, {"title": "Big ones", "items": [{"id": "k9-3dprinter", "text": "3D printer", "note": "Talking it over with his dad.", "who": "Husband", "tag": "In talks"}, {"id": "k9-pet", "text": "A pet", "note": "On his wish list. Just for fun, nothing to wrap.", "who": "Mom", "tag": "Just for fun"}]}]}, {"id": "k13", "name": "13 year old", "sections": [{"title": "Big gift", "items": [{"id": "k13-console", "text": "Xbox Series X or PS5", "note": "Console still to pick.", "who": "Mom", "tag": "Deciding"}]}, {"title": "Gifts", "items": [{"id": "k13-munyun", "text": "Money", "note": "His word for cash. Decide an amount.", "who": "Mom"}, {"id": "k13-mic", "text": "New recording mic", "who": "Mom"}, {"id": "k13-nerf", "text": "Nerf gun", "who": "Mom"}, {"id": "k13-posters", "text": "NBA posters: Kyrie Irving and Kobe", "who": "Mom"}, {"id": "k13-shoes", "text": "New shoes: Crocs", "note": "Confirm size and style.", "who": "Mom"}, {"id": "k13-cfa", "text": "Chick-fil-A gift card", "who": "Mom"}]}]}]};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={
+  get(k,d){try{const v=localStorage.getItem('xmas26-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('xmas26-'+k,JSON.stringify(v))}catch(e){}}
+};
+function sha256js(msg){
+  const P=[];for(let n=2;P.length<64;n++){let ok=true;for(const p of P){if(n%p===0){ok=false;break}}if(ok)P.push(n)}
+  const fr=x=>Math.floor((x-Math.floor(x))*4294967296);
+  const K=P.map(p=>fr(Math.cbrt(p)));
+  let H=P.slice(0,8).map(p=>fr(Math.sqrt(p)));
+  const l=msg.length,bits=l*8,len=((l+9+63)>>6)<<6,buf=new Uint8Array(len);
+  buf.set(msg);buf[l]=0x80;
+  const dv=new DataView(buf.buffer);dv.setUint32(len-8,Math.floor(bits/4294967296));dv.setUint32(len-4,bits>>>0);
+  const w=new Uint32Array(64);
+  for(let o=0;o<len;o+=64){
+    for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+    for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];
+      const s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3),s1=((b>>>17)|(b<<15))^((b>>>19)|(b<<13))^(b>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0}
+    let[a,b,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){
+      const S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])>>>0;
+      const S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)),mj=(a&b)^(a&c)^(b&c),t2=(S0+mj)>>>0;
+      h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0}
+    H=[H[0]+a,H[1]+b,H[2]+c,H[3]+d,H[4]+e,H[5]+f,H[6]+g,H[7]+h].map(x=>x>>>0)
+  }
+  return H.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+async function sha(s){
+  const bytes=new TextEncoder().encode(s.trim().toLowerCase());
+  try{
+    if(window.crypto&&crypto.subtle){
+      const b=await crypto.subtle.digest('SHA-256',bytes);
+      return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  return sha256js(bytes);
+}
+
+/* ---------- gate ---------- */
+function unlocked(){return store.get('ok','')===GATE_HASH}
+function showGate(){$('#gate').hidden=false;$('#app').hidden=true;setTimeout(()=>$('#gword').focus(),50)}
+async function tryGate(){
+  try{
+    const h=await sha($('#gword').value);
+    if(h===GATE_HASH){store.set('ok',GATE_HASH);$('#gate').hidden=true;start()}
+    else{$('#gerr').textContent='Not quite. Try again.';$('#gword').value=''}
+  }catch(err){$('#gerr').textContent='Something went wrong. Try again.'}
+}
+$('#gbtn').addEventListener('click',tryGate);
+$('#gword').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryGate()}});
+
+/* ---------- shared checks ---------- */
+let DATA=null,checks=store.get('checks',{}),activeKid=store.get('kid',null);
+const ck=id=>String(id).replace(/[.$#\[\]\/]/g,'_');
+const isOn=id=>checks[ck(id)]===true;
+function setSync(ok){$('#sync').textContent=ok?'Synced':'This phone only (offline)'}
+function pushCheck(id,v){
+  checks[ck(id)]=v;store.set('checks',checks);
+  fetch(DB_URL+'/'+DB_PATH+'/checks/'+ck(id)+'.json',{method:'PUT',body:JSON.stringify(v)})
+    .then(r=>setSync(r.ok)).catch(()=>setSync(false));
+}
+function pullChecks(){
+  fetch(DB_URL+'/'+DB_PATH+'/checks.json').then(r=>r.json()).then(d=>{
+    checks=d||{};store.set('checks',checks);setSync(true);paintChecks();
+  }).catch(()=>setSync(false));
+}
+function startSync(){
+  pullChecks();
+  try{
+    const es=new EventSource(DB_URL+'/'+DB_PATH+'/checks.json');
+    es.addEventListener('put',pullChecks);es.addEventListener('patch',pullChecks);
+  }catch(e){setInterval(pullChecks,5000)}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullChecks()});
+}
+
+/* ---------- render ---------- */
+const kidItems=k=>k.sections.flatMap(s=>s.items);
+function chips(it){
+  let h='';
+  if(it.tag){const tc=/bought|got it|have/i.test(it.tag)?'mom':'pend';h+='<span class="chip '+tc+'">'+esc(it.tag)+'</span>'}
+  if(it.who){const c=/mother|mil|grand/i.test(it.who)?'mil':'mom';h+='<span class="chip '+c+'">'+esc(it.who)+'</span>'}
+  return h?'<div class="chips">'+h+'</div>':'';
+}
+function render(){
+  const kids=DATA.kids;
+  if(!kids.find(k=>k.id===activeKid))activeKid=kids[0].id;
+  $('#tabs').innerHTML=kids.map(k=>{
+    const its=kidItems(k),done=its.filter(i=>isOn(i.id)).length;
+    return '<button data-k="'+esc(k.id)+'" class="'+(k.id===activeKid?'on':'')+'">'+esc(k.name)+
+      '<small>'+(its.length?done+' of '+its.length:'no list yet')+'</small></button>';
+  }).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{activeKid=b.dataset.k;store.set('kid',activeKid);render()});
+  const k=kids.find(x=>x.id===activeKid);
+  if(!kidItems(k).length){
+    $('#view').innerHTML='<section><div class="empty">List not added yet.</div></section>';
+  }else{
+    $('#view').innerHTML=k.sections.map(s=>
+      '<section><h2>'+esc(s.title)+'</h2>'+(s.intro?'<div class="intro">'+esc(s.intro)+'</div>':'')+
+      s.items.map(it=>
+        '<label class="item" data-id="'+esc(it.id)+'"><input type="checkbox"><div><div class="t">'+esc(it.text)+'</div>'+
+        (it.note?'<div class="n">'+esc(it.note)+'</div>':'')+chips(it)+'</div></label>').join('')+'</section>'
+    ).join('');
+    document.querySelectorAll('.item input').forEach(inp=>{
+      inp.addEventListener('change',()=>{
+        const id=inp.closest('.item').dataset.id;pushCheck(id,inp.checked);paintChecks();
+      });
+    });
+  }
+  paintChecks();
+}
+function paintChecks(){
+  document.querySelectorAll('.item').forEach(el=>{
+    const on=isOn(el.dataset.id);el.querySelector('input').checked=on;el.classList.toggle('done',on);
+  });
+  const all=DATA.kids.flatMap(kidItems),done=all.filter(i=>isOn(i.id)).length;
+  $('#count').textContent=all.length?done+' of '+all.length+' done'+(DATA.updated?' (list updated '+DATA.updated+')':''):'';
+  $('#barfill').style.width=(all.length?Math.round(done/all.length*100):0)+'%';
+  DATA.kids.forEach(k=>{
+    const its=kidItems(k),d=its.filter(i=>isOn(i.id)).length;
+    const b=document.querySelector('#tabs button[data-k="'+k.id+'"] small');
+    if(b)b.textContent=its.length?d+' of '+its.length:'no list yet';
+  });
+}
+
+/* ---------- boot ---------- */
+function start(){
+  $('#app').hidden=false;
+  fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})
+    .then(d=>{store.set('data',d);DATA=d;render();startSync()})
+    .catch(()=>{const d=store.get('data',null)||INLINE_DATA;if(d){DATA=d;render();startSync()}
+      else $('#view').innerHTML='<section><div class="empty">Could not load the list. Check your connection.</div></section>'});
+}
+if(unlocked())start();else showGate();
+</script>
+</body>
+</html>
