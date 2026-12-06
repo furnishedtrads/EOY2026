@@ -19,24 +19,31 @@ nav{display:flex;gap:8px;padding:12px 12px 4px;overflow-x:auto}
 nav button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:999px;font-size:15px;font-weight:600}
 nav button.on{background:var(--red);border-color:var(--red);color:#fff}
 nav button small{display:block;font-weight:500;font-size:11px;opacity:.8}
-main{padding:8px 12px 80px;max-width:720px;margin:0 auto}
+main{padding:8px 12px 90px;max-width:720px;margin:0 auto}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
 section h2{margin:0;padding:12px 14px;font-size:16px;background:#f6f1e4;border-bottom:1px solid var(--line)}
 section .intro{padding:10px 14px 0;color:var(--mute);font-size:13px}
 .item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-bottom:1px solid var(--line);cursor:pointer}
-.item:last-child{border-bottom:0}
-.item input{appearance:none;-webkit-appearance:none;flex:0 0 26px;width:26px;height:26px;border:2px solid var(--green2);border-radius:8px;margin:1px 0 0;background:#fff;position:relative}
+.item:last-of-type{border-bottom:0}
+.item input{pointer-events:none;appearance:none;-webkit-appearance:none;flex:0 0 26px;width:26px;height:26px;border:2px solid var(--green2);border-radius:8px;margin:1px 0 0;background:#fff;position:relative}
 .item input:checked{background:var(--green2)}
 .item input:checked::after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
-.item .t{font-size:16px;font-weight:600}
-.item .n{font-size:13px;color:var(--mute);margin-top:3px}
+.item .body{flex:1;min-width:0}
+.item .t{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.item .n{font-size:13px;color:var(--mute);margin-top:3px;overflow-wrap:anywhere}
 .item.done .t{text-decoration:line-through;color:var(--mute)}
+.edit{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--green);font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px}
+.addrow{padding:10px 14px;border-top:1px solid var(--line);background:#fcfaf4}
+.addlink{border:0;background:none;color:var(--green2);font-size:14px;font-weight:700;padding:4px 0}
 .chips{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
 .chip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3730a3}
 .chip.pend{background:#fef3c7;color:#92400e}
+.chip.done{background:#dcfce7;color:#166534}
 .chip.mil{background:#fce7f3;color:#9d174d}
 .chip.mom{background:#dcfce7;color:#166534}
+.chip.dad{background:#dbeafe;color:#1e40af}
 .empty{padding:22px 16px;text-align:center;color:var(--mute)}
+.bigadd{display:block;width:100%;margin:12px 0;padding:14px;border:2px dashed var(--green2);border-radius:14px;background:#fff;color:var(--green);font-size:15px;font-weight:700}
 #sync{font-size:11px}
 #gate{position:fixed;inset:0;background:var(--green);display:flex;align-items:center;justify-content:center;padding:24px;z-index:20}
 #gate #gform{background:#fff;border-radius:18px;padding:26px 22px;width:100%;max-width:340px;text-align:center}
@@ -45,6 +52,19 @@ section .intro{padding:10px 14px 0;color:var(--mute);font-size:13px}
 #gate input{width:100%;padding:14px;font-size:18px;border:2px solid var(--line);border-radius:12px;text-align:center}
 #gate button{margin-top:12px;width:100%;padding:14px;font-size:17px;font-weight:700;border:0;border-radius:12px;background:var(--red);color:#fff}
 #gerr{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sbox{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px)}
+.sbox h3{margin:0 0 12px;font-size:18px;color:var(--green)}
+.sbox .lab{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.4px}
+.sbox input,.sbox textarea{width:100%;padding:12px;font-size:16px;border:2px solid var(--line);border-radius:10px;font-family:inherit}
+.qc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.qc button{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink)}
+.qc button.on{background:var(--green2);border-color:var(--green2);color:#fff}
+.sbtns{display:flex;gap:8px;margin-top:16px}
+.sbtns button{flex:1;padding:14px;font-size:16px;font-weight:700;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.sbtns #s-save{background:var(--red);border-color:var(--red);color:#fff}
+.sbtns #s-del{color:var(--red)}
+.sbtns #s-del.arm{background:var(--red);color:#fff}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -69,11 +89,39 @@ section .intro{padding:10px 14px 0;color:var(--mute);font-size:13px}
   <main id="view"></main>
 </div>
 
+<div id="sheet" hidden>
+  <div class="sbox">
+    <h3 id="stitle">Edit item</h3>
+    <div class="lab">Item</div>
+    <input id="f-text" maxlength="140" autocomplete="off">
+    <div class="lab">Note</div>
+    <textarea id="f-note" rows="2" maxlength="400"></textarea>
+    <div class="lab">Status</div>
+    <div class="qc" id="q-tag"></div>
+    <input id="f-tag" maxlength="30" placeholder="Or type your own status" autocomplete="off">
+    <div class="lab">Who is handling it</div>
+    <div class="qc" id="q-who"></div>
+    <input id="f-who" maxlength="30" placeholder="Or type a name" autocomplete="off">
+    <div id="secwrap">
+      <div class="lab">Section</div>
+      <input id="f-sec" maxlength="60" list="seclist" placeholder="Pick one or type a new section" autocomplete="off">
+      <datalist id="seclist"></datalist>
+    </div>
+    <div class="sbtns">
+      <button type="button" id="s-cancel">Cancel</button>
+      <button type="button" id="s-del">Delete</button>
+      <button type="button" id="s-save">Save</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const GATE_HASH='c0dcbf063af60b2e84613079d09be076979a91b8e03a237cc3c67753b7701eba';
 const DB_URL='https://weekly-meals-15fb2-default-rtdb.firebaseio.com';
 const DB_PATH='xmas-e6c00f7053';
-const INLINE_DATA={"updated": "Dec 5", "kids": [{"id": "k5", "name": "5 year old", "sections": [{"title": "Slime kit", "items": [{"id": "k5-slime-kit", "text": "Elmer's Color Wheel Slime Kit (24 piece)", "note": "Vinted, new in box. 3 clear and 3 opaque premade slimes with colors, scents and mix-ins. Free shipping.", "who": "Mom", "tag": "Pending"}, {"id": "k5-slime-addins", "text": "Extra slime add-ins (small pack)", "note": "Optional. Mix-ins tend to fall out of the slime, so a few extras help.", "who": "Mom"}]}, {"title": "Drawing & painting kit (made from the house)", "intro": "Shop the house first. Buy only what is missing.", "items": [{"id": "k5-draw-gather", "text": "Gather every pen, pencil, colored pencil, marker and drawing pad in one spot", "who": "Mom"}, {"id": "k5-draw-test", "text": "Test everything and toss what is dried out, broken or dull", "note": "Scribble test on scrap paper. Check marker caps and pencil tips.", "who": "Mom"}, {"id": "k5-draw-keepers", "text": "Pick the keepers and sort by type", "note": "Aim for a kid-sized set he can carry. Washable markers first.", "who": "Mom"}, {"id": "k5-draw-gaps", "text": "Write down what is missing after sorting", "note": "The list below is a starting point for gaps, not a shopping order.", "who": "Mom"}, {"id": "k5-draw-paint", "text": "Painting supplies: washable watercolors or kid paint", "note": "Only if nothing usable in the house.", "who": "Mom"}, {"id": "k5-draw-brushes", "text": "A few kid-size brushes", "who": "Mom"}, {"id": "k5-draw-paper", "text": "Heavier paper or a pad that can handle paint", "note": "Regular drawing pads can buckle with watery paint.", "who": "Mom"}, {"id": "k5-draw-smock", "text": "Smock or an old shirt", "who": "Mom"}, {"id": "k5-draw-case", "text": "Case or bin to hold the finished kit", "note": "Pencil box, tote or lidded bin from around the house.", "who": "Mom"}, {"id": "k5-draw-wrap", "text": "Kit assembled and wrapped", "who": "Mom"}]}, {"title": "Winter waterproof gloves", "items": [{"id": "k5-gloves", "text": "Winter waterproof gloves", "note": "Mother-in-law may be getting these. Check with her so there is no double buy.", "who": "Mother-in-law (maybe)", "tag": "Confirm"}]}, {"title": "National Geographic Marble Set add-ons", "items": [{"id": "k5-marble", "text": "Add-ons for his current National Geographic Marble Set", "note": "Mother-in-law is getting these.", "who": "Mother-in-law"}]}]}, {"id": "k9", "name": "9 year old", "sections": [{"title": "Lego action figures", "items": [{"id": "k9-spiderman", "text": "Lego Spider-Man action figure", "note": "Already bought. Check off once it is wrapped.", "who": "Mom", "tag": "Bought"}, {"id": "k9-venom", "text": "Lego Venom action figure", "note": "Offer is in on Vinted at $35.", "who": "Mom", "tag": "Pending"}]}, {"title": "Exercise gear", "items": [{"id": "k9-dumbbells", "text": "Dumbbells", "note": "Weight and type still to pick.", "who": "Mom"}, {"id": "k9-pullup", "text": "Pull-up bar", "note": "Pick one that fits where it will be mounted.", "who": "Mom"}, {"id": "k9-boxing", "text": "Punching dummy, or a wall-mounted light-up boxing pad he can punch", "note": "Leaning toward the interactive light-up pad. Still deciding.", "who": "Mom", "tag": "Deciding"}]}, {"title": "Big ones", "items": [{"id": "k9-3dprinter", "text": "3D printer", "note": "Talking it over with his dad.", "who": "Husband", "tag": "In talks"}, {"id": "k9-pet", "text": "A pet", "note": "On his wish list. Just for fun, nothing to wrap.", "who": "Mom", "tag": "Just for fun"}]}]}, {"id": "k13", "name": "13 year old", "sections": [{"title": "Big gift", "items": [{"id": "k13-console", "text": "Xbox Series X or PS5", "note": "Console still to pick.", "who": "Mom", "tag": "Deciding"}]}, {"title": "Gifts", "items": [{"id": "k13-munyun", "text": "Money", "note": "His word for cash. Decide an amount.", "who": "Mom"}, {"id": "k13-mic", "text": "New recording mic", "who": "Mom"}, {"id": "k13-nerf", "text": "Nerf gun", "who": "Mom"}, {"id": "k13-posters", "text": "NBA posters: Kyrie Irving and Kobe", "who": "Mom"}, {"id": "k13-shoes", "text": "New shoes: Crocs", "note": "Confirm size and style.", "who": "Mom"}, {"id": "k13-cfa", "text": "Chick-fil-A gift card", "who": "Mom"}]}]}]};
+const INLINE_DATA={"updated": "Dec 6", "kids": [{"id": "k5", "name": "5 year old", "sections": [{"title": "Slime kit", "items": [{"id": "k5-slime-kit", "text": "Elmer's Color Wheel Slime Kit (24 piece)", "note": "Vinted, new in box. 3 clear and 3 opaque premade slimes with colors, scents and mix-ins. Free shipping.", "who": "Mom", "tag": "Pending"}, {"id": "k5-slime-addins", "text": "Extra slime add-ins (small pack)", "note": "Optional. Mix-ins tend to fall out of the slime, so a few extras help.", "who": "Mom"}]}, {"title": "Drawing & painting kit (made from the house)", "intro": "Shop the house first. Buy only what is missing.", "items": [{"id": "k5-draw-gather", "text": "Gather every pen, pencil, colored pencil, marker and drawing pad in one spot", "who": "Mom"}, {"id": "k5-draw-test", "text": "Test everything and toss what is dried out, broken or dull", "note": "Scribble test on scrap paper. Check marker caps and pencil tips.", "who": "Mom"}, {"id": "k5-draw-keepers", "text": "Pick the keepers and sort by type", "note": "Aim for a kid-sized set he can carry. Washable markers first.", "who": "Mom"}, {"id": "k5-draw-gaps", "text": "Write down what is missing after sorting", "note": "The list below is a starting point for gaps, not a shopping order.", "who": "Mom"}, {"id": "k5-draw-paint", "text": "Painting supplies: washable watercolors or kid paint", "note": "Only if nothing usable in the house.", "who": "Mom"}, {"id": "k5-draw-brushes", "text": "A few kid-size brushes", "who": "Mom"}, {"id": "k5-draw-paper", "text": "Heavier paper or a pad that can handle paint", "note": "Regular drawing pads can buckle with watery paint.", "who": "Mom"}, {"id": "k5-draw-smock", "text": "Smock or an old shirt", "who": "Mom"}, {"id": "k5-draw-case", "text": "Case or bin to hold the finished kit", "note": "Pencil box, tote or lidded bin from around the house.", "who": "Mom"}, {"id": "k5-draw-wrap", "text": "Kit assembled and wrapped", "who": "Mom"}]}, {"title": "Winter waterproof gloves", "items": [{"id": "k5-gloves", "text": "Winter waterproof gloves", "note": "Mother-in-law may be getting these. Check with her so there is no double buy.", "who": "Mother-in-law (maybe)", "tag": "Confirm"}]}, {"title": "National Geographic Marble Set add-ons", "items": [{"id": "k5-marble", "text": "Add-ons for his current National Geographic Marble Set", "note": "Mother-in-law is getting these.", "who": "Mother-in-law"}]}]}, {"id": "k9", "name": "9 year old", "sections": [{"title": "Lego action figures", "items": [{"id": "k9-spiderman", "text": "Lego Spider-Man action figure", "note": "Already bought. Check off once it is wrapped.", "who": "Mom", "tag": "Bought"}, {"id": "k9-venom", "text": "Lego Venom action figure", "note": "Offer is in on Vinted at $35.", "who": "Mom", "tag": "Pending"}]}, {"title": "Exercise gear", "items": [{"id": "k9-dumbbells", "text": "Dumbbells", "note": "Weight and type still to pick.", "who": "Mom"}, {"id": "k9-pullup", "text": "Pull-up bar", "note": "Pick one that fits where it will be mounted.", "who": "Mom"}, {"id": "k9-boxing", "text": "Punching dummy, or a wall-mounted light-up boxing pad he can punch", "note": "Leaning toward the interactive light-up pad. Still deciding.", "who": "Mom", "tag": "Deciding"}]}, {"title": "Big ones", "items": [{"id": "k9-3dprinter", "text": "3D printer", "note": "Talking it over with his dad.", "who": "Dad", "tag": "In talks"}, {"id": "k9-pet", "text": "A pet", "note": "On his wish list. Just for fun, nothing to wrap.", "who": "Mom", "tag": "Just for fun"}]}]}, {"id": "k13", "name": "13 year old", "sections": [{"title": "Big gift", "items": [{"id": "k13-console", "text": "Xbox Series X or PS5", "note": "Console still to pick.", "who": "Mom", "tag": "Deciding"}]}, {"title": "Gifts", "items": [{"id": "k13-munyun", "text": "Money", "note": "His word for cash. Decide an amount.", "who": "Mom"}, {"id": "k13-mic", "text": "New recording mic", "who": "Mom"}, {"id": "k13-nerf", "text": "Nerf gun", "who": "Mom"}, {"id": "k13-posters", "text": "NBA posters: Kyrie Irving and Kobe", "who": "Mom"}, {"id": "k13-shoes", "text": "New shoes: Crocs", "note": "Confirm size and style.", "who": "Mom"}, {"id": "k13-cfa", "text": "Chick-fil-A gift card", "who": "Mom"}]}]}]};
+const TAGS=['Pending','Offer sent','Confirmed','Bought','Deciding','Wrapped'];
+const WHOS=['Mom','Dad','Mother-in-law'];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -81,6 +129,8 @@ const store={
   get(k,d){try{const v=localStorage.getItem('xmas26-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('xmas26-'+k,JSON.stringify(v))}catch(e){}}
 };
+
+/* ---------- word check ---------- */
 function sha256js(msg){
   const P=[];for(let n=2;P.length<64;n++){let ok=true;for(const p of P){if(n%p===0){ok=false;break}}if(ok)P.push(n)}
   const fr=x=>Math.floor((x-Math.floor(x))*4294967296);
@@ -128,86 +178,181 @@ async function tryGate(){
 $('#gbtn').addEventListener('click',tryGate);
 $('#gword').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryGate()}});
 
-/* ---------- shared checks ---------- */
-let DATA=null,checks=store.get('checks',{}),activeKid=store.get('kid',null);
+/* ---------- shared state ---------- */
+const BASE=DB_URL+'/'+DB_PATH;
+let DATA=null,VIEW=[],lastWrite=0,started=false;
+let checks=store.get('checks',{}),overrides=store.get('overrides',{}),added=store.get('added',{}),activeKid=store.get('kid',null);
 const ck=id=>String(id).replace(/[.$#\[\]\/]/g,'_');
 const isOn=id=>checks[ck(id)]===true;
+function persist(){store.set('checks',checks);store.set('overrides',overrides);store.set('added',added)}
 function setSync(ok){$('#sync').textContent=ok?'Synced':'This phone only (offline)'}
-function pushCheck(id,v){
-  checks[ck(id)]=v;store.set('checks',checks);
-  fetch(DB_URL+'/'+DB_PATH+'/checks/'+ck(id)+'.json',{method:'PUT',body:JSON.stringify(v)})
-    .then(r=>setSync(r.ok)).catch(()=>setSync(false));
+function put(path,val){
+  lastWrite=Date.now();
+  return fetch(BASE+'/'+path+'.json',{method:'PUT',body:JSON.stringify(val)})
+    .then(r=>{setSync(r.ok);return r.ok}).catch(()=>{setSync(false);return false});
 }
-function pullChecks(){
-  fetch(DB_URL+'/'+DB_PATH+'/checks.json').then(r=>r.json()).then(d=>{
-    checks=d||{};store.set('checks',checks);setSync(true);paintChecks();
+function pushCheck(id,v){checks[ck(id)]=v;persist();put('checks/'+ck(id),v)}
+function pullAll(){
+  if(Date.now()-lastWrite<1500){setTimeout(pullAll,1600);return}
+  fetch(BASE+'.json').then(r=>r.json()).then(d=>{
+    d=d||{};
+    const n={checks:d.checks||{},overrides:d.overrides||{},added:d.added||{}};
+    const changed=JSON.stringify(n)!==JSON.stringify({checks,overrides,added});
+    checks=n.checks;overrides=n.overrides;added=n.added;persist();setSync(true);
+    if(changed)render();
   }).catch(()=>setSync(false));
 }
 function startSync(){
-  pullChecks();
+  pullAll();
   try{
-    const es=new EventSource(DB_URL+'/'+DB_PATH+'/checks.json');
-    es.addEventListener('put',pullChecks);es.addEventListener('patch',pullChecks);
-  }catch(e){setInterval(pullChecks,5000)}
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullChecks()});
+    const es=new EventSource(BASE+'.json');
+    es.addEventListener('put',pullAll);es.addEventListener('patch',pullAll);
+  }catch(e){setInterval(pullAll,5000)}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullAll()});
 }
 
-/* ---------- render ---------- */
+/* ---------- build the view (list + edits + added items) ---------- */
+function buildView(){
+  return DATA.kids.map(k=>{
+    const secs=k.sections.map(s=>({title:s.title,intro:s.intro,items:s.items.map(i=>Object.assign({},i))}));
+    Object.entries(added).filter(([id,a])=>a&&a.kid===k.id).sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)).forEach(([id,a])=>{
+      let s=secs.find(x=>x.title===a.sec);
+      if(!s){s={title:a.sec||'More',items:[]};secs.push(s)}
+      s.items.push({id,text:a.text,note:a.note,tag:a.tag,who:a.who});
+    });
+    secs.forEach(s=>{s.items=s.items.map(it=>Object.assign({},it,overrides[ck(it.id)]||{})).filter(it=>!it.deleted)});
+    return {id:k.id,name:k.name,sections:secs.filter(s=>s.items.length)};
+  });
+}
 const kidItems=k=>k.sections.flatMap(s=>s.items);
+
+/* ---------- render ---------- */
 function chips(it){
   let h='';
-  if(it.tag){const tc=/bought|got it|have/i.test(it.tag)?'mom':'pend';h+='<span class="chip '+tc+'">'+esc(it.tag)+'</span>'}
-  if(it.who){const c=/mother|mil|grand/i.test(it.who)?'mil':'mom';h+='<span class="chip '+c+'">'+esc(it.who)+'</span>'}
+  if(it.tag){const tc=/bought|confirmed|got it|have|wrapped|done/i.test(it.tag)?'done':'pend';h+='<span class="chip '+tc+'">'+esc(it.tag)+'</span>'}
+  if(it.who){const c=/mother|mil|grand|nana|gran/i.test(it.who)?'mil':/dad|husband/i.test(it.who)?'dad':'mom';h+='<span class="chip '+c+'">'+esc(it.who)+'</span>'}
   return h?'<div class="chips">'+h+'</div>':'';
 }
 function render(){
-  const kids=DATA.kids;
-  if(!kids.find(k=>k.id===activeKid))activeKid=kids[0].id;
-  $('#tabs').innerHTML=kids.map(k=>{
+  if(!DATA)return;
+  VIEW=buildView();
+  if(!VIEW.find(k=>k.id===activeKid))activeKid=VIEW[0].id;
+  $('#tabs').innerHTML=VIEW.map(k=>{
     const its=kidItems(k),done=its.filter(i=>isOn(i.id)).length;
     return '<button data-k="'+esc(k.id)+'" class="'+(k.id===activeKid?'on':'')+'">'+esc(k.name)+
       '<small>'+(its.length?done+' of '+its.length:'no list yet')+'</small></button>';
   }).join('');
-  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{activeKid=b.dataset.k;store.set('kid',activeKid);render()});
-  const k=kids.find(x=>x.id===activeKid);
-  if(!kidItems(k).length){
-    $('#view').innerHTML='<section><div class="empty">List not added yet.</div></section>';
-  }else{
-    $('#view').innerHTML=k.sections.map(s=>
-      '<section><h2>'+esc(s.title)+'</h2>'+(s.intro?'<div class="intro">'+esc(s.intro)+'</div>':'')+
-      s.items.map(it=>
-        '<label class="item" data-id="'+esc(it.id)+'"><input type="checkbox"><div><div class="t">'+esc(it.text)+'</div>'+
-        (it.note?'<div class="n">'+esc(it.note)+'</div>':'')+chips(it)+'</div></label>').join('')+'</section>'
-    ).join('');
-    document.querySelectorAll('.item input').forEach(inp=>{
-      inp.addEventListener('change',()=>{
-        const id=inp.closest('.item').dataset.id;pushCheck(id,inp.checked);paintChecks();
-      });
-    });
-  }
+  const k=VIEW.find(x=>x.id===activeKid);
+  let html='';
+  if(!kidItems(k).length)html+='<section><div class="empty">List not added yet.</div></section>';
+  else html+=k.sections.map(s=>
+    '<section><h2>'+esc(s.title)+'</h2>'+(s.intro?'<div class="intro">'+esc(s.intro)+'</div>':'')+
+    s.items.map(it=>
+      '<div class="item" data-id="'+esc(it.id)+'"><input type="checkbox" tabindex="-1"><div class="body"><div class="t">'+esc(it.text)+'</div>'+
+      (it.note?'<div class="n">'+esc(it.note)+'</div>':'')+chips(it)+'</div>'+
+      '<button type="button" class="edit" data-edit="'+esc(it.id)+'">Edit</button></div>').join('')+
+    '<div class="addrow"><button type="button" class="addlink" data-add="'+esc(s.title)+'">+ Add to this section</button></div></section>'
+  ).join('');
+  html+='<button type="button" class="bigadd" data-add="">+ Add an item</button>';
+  $('#view').innerHTML=html;
   paintChecks();
 }
 function paintChecks(){
   document.querySelectorAll('.item').forEach(el=>{
     const on=isOn(el.dataset.id);el.querySelector('input').checked=on;el.classList.toggle('done',on);
   });
-  const all=DATA.kids.flatMap(kidItems),done=all.filter(i=>isOn(i.id)).length;
+  const all=VIEW.flatMap(kidItems),done=all.filter(i=>isOn(i.id)).length;
   $('#count').textContent=all.length?done+' of '+all.length+' done'+(DATA.updated?' (list updated '+DATA.updated+')':''):'';
   $('#barfill').style.width=(all.length?Math.round(done/all.length*100):0)+'%';
-  DATA.kids.forEach(k=>{
+  VIEW.forEach(k=>{
     const its=kidItems(k),d=its.filter(i=>isOn(i.id)).length;
     const b=document.querySelector('#tabs button[data-k="'+k.id+'"] small');
     if(b)b.textContent=its.length?d+' of '+its.length:'no list yet';
   });
 }
 
+/* ---------- clicks ---------- */
+$('#tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  activeKid=b.dataset.k;store.set('kid',activeKid);render();
+});
+$('#view').addEventListener('click',e=>{
+  const eb=e.target.closest('[data-edit]');if(eb){openSheet('edit',eb.dataset.edit);return}
+  const ab=e.target.closest('[data-add]');if(ab){openSheet('add',null,ab.dataset.add);return}
+  const it=e.target.closest('.item');
+  if(it){pushCheck(it.dataset.id,!isOn(it.dataset.id));paintChecks()}
+});
+
+/* ---------- edit / add sheet ---------- */
+let SH=null;
+function quick(boxId,inputId,list){
+  const box=$(boxId),inp=$(inputId);
+  box.innerHTML=list.map(x=>'<button type="button" data-v="'+esc(x)+'">'+esc(x)+'</button>').join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    inp.value=(inp.value===b.dataset.v)?'':b.dataset.v;markQuick(boxId,inputId)});
+  inp.oninput=()=>markQuick(boxId,inputId);
+  markQuick(boxId,inputId);
+}
+function markQuick(boxId,inputId){
+  const v=$(inputId).value;
+  $(boxId).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+}
+function openSheet(mode,id,sec){
+  const k=VIEW.find(x=>x.id===activeKid);
+  SH={mode,id,kid:k.id};
+  let it={text:'',note:'',tag:'',who:''};
+  if(mode==='edit')it=kidItems(k).find(i=>i.id===id)||it;
+  $('#stitle').textContent=mode==='edit'?'Edit item':'Add an item';
+  $('#f-text').value=it.text||'';$('#f-note').value=it.note||'';
+  $('#f-tag').value=it.tag||'';$('#f-who').value=it.who||'';
+  quick('#q-tag','#f-tag',TAGS);quick('#q-who','#f-who',WHOS);
+  $('#secwrap').hidden=mode==='edit';
+  $('#f-sec').value=sec||'';
+  $('#seclist').innerHTML=k.sections.map(s=>'<option value="'+esc(s.title)+'">').join('');
+  $('#s-del').hidden=mode!=='edit';
+  $('#s-del').textContent='Delete';$('#s-del').classList.remove('arm');
+  $('#sheet').hidden=false;
+  setTimeout(()=>$('#f-text').focus(),60);
+}
+function closeSheet(){$('#sheet').hidden=true;SH=null}
+$('#s-cancel').onclick=closeSheet;
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('#s-save').onclick=()=>{
+  if(!SH)return;
+  const text=$('#f-text').value.trim();
+  if(!text){$('#f-text').style.borderColor='#b91c1c';$('#f-text').focus();return}
+  $('#f-text').style.borderColor='';
+  const rec={text,note:$('#f-note').value.trim(),tag:$('#f-tag').value.trim(),who:$('#f-who').value.trim()};
+  if(SH.mode==='edit'){
+    const key=ck(SH.id);
+    overrides[key]=Object.assign({},overrides[key]||{},rec);
+    persist();put('overrides/'+key,overrides[key]);
+  }else{
+    const nid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    added[nid]=Object.assign({kid:SH.kid,sec:$('#f-sec').value.trim()||'More',ts:Date.now()},rec);
+    persist();put('added/'+nid,added[nid]);
+  }
+  closeSheet();render();
+};
+$('#s-del').onclick=()=>{
+  if(!SH||SH.mode!=='edit')return;
+  const b=$('#s-del');
+  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Tap again to delete';return}
+  const key=ck(SH.id);
+  overrides[key]=Object.assign({},overrides[key]||{},{deleted:true});
+  persist();put('overrides/'+key,overrides[key]);
+  closeSheet();render();
+};
+
 /* ---------- boot ---------- */
 function start(){
+  if(started)return;started=true;
   $('#app').hidden=false;
+  const go=d=>{DATA=d;render();startSync()};
   fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})
-    .then(d=>{store.set('data',d);DATA=d;render();startSync()})
-    .catch(()=>{const d=store.get('data',null)||INLINE_DATA;if(d){DATA=d;render();startSync()}
-      else $('#view').innerHTML='<section><div class="empty">Could not load the list. Check your connection.</div></section>'});
+    .then(d=>{store.set('data',d);go(d)})
+    .catch(()=>{const d=store.get('data',null)||INLINE_DATA;
+      if(d)go(d);else $('#view').innerHTML='<section><div class="empty">Could not load the list. Check your connection.</div></section>'});
 }
 if(unlocked())start();else showGate();
 </script>
